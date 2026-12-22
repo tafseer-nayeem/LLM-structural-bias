@@ -2,6 +2,15 @@
 
 The AmE--BrE variant resource is released as a Hugging Face dataset rather than duplicated in the code archive.
 
+[Browse the 1,813 variant pairs on Hugging Face](https://huggingface.co/datasets/tafseer-nayeem/ame-bre-structural-bias)
+
+| Contrast | Pairs | American example | British example |
+| --- | ---: | --- | --- |
+| Spelling | 1,431 | color | colour |
+| Vocabulary | 382 | elevator | lift |
+
+The files supply a numeric identifier and two strings: `_id`, `ame`, and `bre`. The counts above describe the study categories (Table 5). [DIALIGN](../dialign/) handles multiword regional patterns separately.
+
 Dataset ID:
 
 ```text

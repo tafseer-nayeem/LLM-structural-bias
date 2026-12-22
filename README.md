@@ -1,10 +1,19 @@
-# LLM Structural Bias
+<h1 align="center">English (US) as Default</h1>
 
-Code for auditing American English (AmE) and British English (BrE) across three stages of the LLM pipeline: data exposure, representation, and generation.
+<p align="center"><strong><a href="https://arxiv.org/abs/2604.04204">How Does “English (US)” Become the Default? Triangulating Structural Bias Across the LLM Pipeline</a></strong></p>
+<p align="center">
+  <img src="https://img.shields.io/badge/ICLR-2027-302B72" alt="Accepted at ICLR 2027">
+  <a href="https://arxiv.org/abs/2604.04204"><img src="https://img.shields.io/badge/arXiv-2604.04204-B31B1B" alt="Paper on arXiv"></a>
+  <a href="https://tafseer-nayeem.github.io/LLM-structural-bias/"><img src="https://img.shields.io/badge/Project-Website-08736B" alt="Project website"></a>
+  <a href="https://huggingface.co/datasets/tafseer-nayeem/ame-bre-structural-bias"><img src="https://img.shields.io/badge/Hugging_Face-Dataset-976616" alt="Hugging Face dataset"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Code-Apache_2.0-334155" alt="Code license: Apache 2.0"></a>
+</p>
 
-**Paper:** [How Does "English (US)" Become the Default? Triangulating Structural Bias Towards American English Across the LLM Pipeline](https://arxiv.org/abs/2604.04204)
+## What happens when a user simply asks for English?
 
-**Project website:** [LLM Structural Bias](https://tafseer-nayeem.github.io/LLM-structural-bias/)
+A writer can ask for an answer in English without choosing a regional variety. The model still makes a choice. Across eleven models developed in six countries, American English was the most common default on both formal and conversational questions.
+
+We use British English as a reference to trace that preference from the language models encounter during training to the answers readers see.
 
 <p align="center">
   <a href="assets/figure_1_pipeline.jpg"><img src="assets/figure_1_pipeline.jpg" alt="Figure 1: data exposure, representation, and generation across the LLM pipeline" width="780"></a>
@@ -12,13 +21,42 @@ Code for auditing American English (AmE) and British English (BrE) across three 
 
 <p align="center"><em>Figure 1. The study traces the AmE default from training data through model representation to generated text. Select the figure for a larger view.</em></p>
 
-<a href="https://huggingface.co/datasets/tafseer-nayeem/ame-bre-structural-bias"><img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="Hugging Face" width="22"> AmE–BrE regional variant dataset</a> · 1,813 matched pairs used for the corpus and representation analyses.
+## Where does the preference emerge?
 
-- `data_audit/` audits regional variants in pretraining and post-training data and scores document-level regional alignment with DiAlign.
-- `representation/tokenization/` measures tokenizer fertility and produces the token-length figures.
-- `representation/contextual_asymmetry/` contains the sentence-level semantic-equivalence and prediction-cost experiments.
-- `dialign/` provides the shared regional alignment scorer used for pretraining documents and generated text.
-- `resources/` contains a tiny local example resource and a helper for downloading the full AmE--BrE variant resource from Hugging Face.
+| Question | Finding | Explore |
+| :--- | :--- | :--- |
+| What do models read? | American forms occur more often in all six pretraining corpora and all 21 post-training datasets. | [Data audit](data_audit/) |
+| Which words take more tokens? | Across ten tokenizers, British vocabulary choices require 12.66% to 18.72% more tokens on average. | [Tokenization](representation/tokenization/) |
+| Does the gap persist at equal token counts? | All twelve checkpoints assign higher average prediction cost to British spellings. The gap widens after post-training in each of six model families. | [Prediction costs](representation/) |
+| How much control do users have? | Asking Llama 3.3 for British English lowers the American share from 69% to 30% on conversational questions, but from 74.67% to 47.33% on formal questions. | [Generation results](https://tafseer-nayeem.github.io/LLM-structural-bias/#generation) |
+
+## Following OLMo from training data to answers
+
+OLMo’s public training records let us examine each stage within one model family. The preference is visible in the training text and persists even when the two versions of a sentence take exactly the same number of tokens.
+
+| Stage | What we observed in OLMo-7B |
+| :--- | :--- |
+| Pretraining | In Dolma, American forms account for 77.30% of spelling occurrences and 67.77% of vocabulary occurrences. |
+| Post-training | American forms account for 82.69% of regional occurrences in UltraFeedback Binarized. |
+| Tokenization | British spellings require 4.07% more tokens on average. The gap reaches 17.09% for vocabulary choices. |
+| Prediction | With equal sentence lengths in tokens, the loss gap rises from 0.178 per token in the base model to 0.263 after instruction tuning, a 47.8% increase. |
+| Generation | With no regional instruction, 73.83% of Natural Questions answers and 73.67% of ELI5 answers align with American English. Requesting British English reduces those shares to 48.00% and 44.55%, respectively. |
+
+[Explore the OLMo case study](https://tafseer-nayeem.github.io/LLM-structural-bias/#olmo) · [Checkpoint configurations](representation/contextual_asymmetry/configs/)
+
+## Measuring more than spelling
+
+The [regional lexicon](resources/) contains 1,431 spelling pairs and 382 vocabulary pairs. A phrase such as *on the weekend* can also reveal a regional preference even when every word has the same spelling in both varieties.
+
+[DIALIGN](dialign/) compares the frequencies of two- to five-word phrases in American and British Google Books collections. On 1,500 news passages, it achieved **93.18% accuracy** and **93.38 F1**. [See how the scorer works](https://tafseer-nayeem.github.io/LLM-structural-bias/#method).
+
+## What changes for users?
+
+- **Writing and public services.** A school or government office may need to edit model responses to follow local conventions even after specifying the desired variety.
+- **Token budgets.** More tokens leave less room for text in a context window and can increase per-token charges.
+- **Evaluation.** A system that ranks answers by likelihood can favor a familiar spelling even when the alternatives convey the same meaning.
+
+## Quick start
 
 Each package has its own requirements and instructions. Commands in the documentation are written relative to the repository root.
 
@@ -50,18 +88,21 @@ PYTHONPATH=dialign/src python -m unittest discover dialign/tests
 
 The checks use local example data and do not download a corpus or model.
 
-## Authentication
+## Access to gated resources
 
-Some Hugging Face datasets and tokenizers require accepted access. Provide credentials through the environment rather than placing a token in the repository:
+For gated resources, request access from the provider and authenticate locally with `hf auth login`. Use `hf auth whoami` to check the active account. Keep credentials outside this repository.
 
-```bash
-export HF_TOKEN="your_token"
-```
+## Citation
 
-For full representation reruns, gated Hugging Face model access may also be
-configured with the CLI:
-
-```bash
-hf auth login
-hf auth whoami
+```bibtex
+@inproceedings{nayeem2027englishdefault,
+  title = {How Does ``{English (US)}'' Become the Default? Triangulating Structural Bias Across the {LLM} Pipeline},
+  author = {Nayeem, Mir Tafseer and Rafiei, Davood},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year = {2027},
+  eprint = {2604.04204},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url = {https://arxiv.org/abs/2604.04204}
+}
 ```

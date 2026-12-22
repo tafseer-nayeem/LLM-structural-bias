@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: Please cite the ICLR 2027 paper when using this code.
+title: English (US) as Default
+type: software
+license: Apache-2.0
+repository-code: https://github.com/tafseer-nayeem/LLM-structural-bias
+url: https://tafseer-nayeem.github.io/LLM-structural-bias/
+authors:
+  - family-names: Nayeem
+    given-names: Mir Tafseer
+  - family-names: Rafiei
+    given-names: Davood
+preferred-citation:
+  type: conference-paper
+  title: "How Does “English (US)” Become the Default? Triangulating Structural Bias Across the LLM Pipeline"
+  authors:
+    - family-names: Nayeem
+      given-names: Mir Tafseer
+    - family-names: Rafiei
+      given-names: Davood
+  collection-title: The Fifteenth International Conference on Learning Representations
+  year: 2027
+  url: https://arxiv.org/abs/2604.04204

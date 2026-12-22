@@ -2,6 +2,19 @@
 
 This package counts paired American English (AmE) and reference British English (Ref-BrE) variants in pretraining and post-training data. It uses the same normalization, grouping rules, and summary statistics for every corpus.
 
+## Where does the preference first appear?
+
+American forms outnumber British alternatives in each of the six pretraining corpora and all 21 post-training datasets. The denominator is occurrences of the regional forms under study.
+
+| Source | Measure | American share |
+| :--- | :--- | ---: |
+| Dolma | Spelling | 77.30% |
+| Dolma | Vocabulary | 67.77% |
+| UltraFeedback Binarized | Regional occurrences | 82.69% |
+| All post-training datasets | Regional occurrences | 76.17% |
+
+Tables 1, 2 and 9. Dolma and UltraFeedback Binarized connect this audit to the [OLMo case study](https://tafseer-nayeem.github.io/LLM-structural-bias/#olmo). For passage-level evidence beyond individual words, see [DIALIGN](../dialign/).
+
 ## Setup
 
 From the repository root:

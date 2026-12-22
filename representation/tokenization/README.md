@@ -31,6 +31,23 @@ python representation/tokenization/scripts/run_tokenizer_analysis.py run \
 
 Use `--only MODEL_ID` to select one or more tokenizers. By default, an unavailable gated tokenizer is reported and the remaining models continue. Use `--fail-on-unavailable` when a missing tokenizer should stop the run.
 
+### OLMo-7B only
+
+```bash
+python representation/tokenization/scripts/run_tokenizer_analysis.py run \
+  --config representation/tokenization/configs/tokenizers.json \
+  --only olmo_7b --output-dir representation/tokenization/results/olmo_7b
+```
+
+[Table 3](https://tafseer-nayeem.github.io/LLM-structural-bias/#olmo) reports the mean number of tokens per variant. OLMo’s vocabulary gap is over four times its spelling gap. Percentages use the unrounded means.
+
+| Contrast | American | British | Relative increase |
+| --- | ---: | ---: | ---: |
+| Spelling | 2.75 | 2.86 | 4.07% |
+| Vocabulary | 2.34 | 2.74 | 17.09% |
+
+The main configuration covers the ten tokenizer entries in Table 3. [The earlier list](configs/tokenizers_9model.json) retains the nine entries used before the OLMo extension.
+
 ## Local check
 
 ```bash

@@ -16,6 +16,14 @@
     "model_access": "closed"
   },
   {
+    "id": "olmo_7b",
+    "name": "OLMo-7B",
+    "backend": "hf",
+    "repo_id": "allenai/OLMo-7B-hf",
+    "origin_country": "USA",
+    "model_access": "open"
+  },
+  {
     "id": "llama_3_3_70b",
     "name": "Llama-3.3-70B",
     "backend": "hf",

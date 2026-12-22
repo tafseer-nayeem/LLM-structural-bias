@@ -11,8 +11,22 @@ The package complements `representation/tokenization/`:
 tokenization asymmetry -> semantic equivalence -> prediction-cost asymmetry
 ```
 
-The saved paper outputs are included so reviewers can inspect the results
-without downloading gated models.
+The [camera-ready comparison](../README.md) includes six model families. Both scripts default to [the same twelve checkpoints](configs/representation_12model.yaml). The saved records below cover the earlier five families.
+
+## OLMo only
+
+Run from the repository root after setup. Separate output directories keep these runs apart from the archived data. Both scripts accept repeated `--model` arguments.
+
+```bash
+for task in semantic_equivalence prediction_cost; do
+  python "representation/contextual_asymmetry/scripts/compute_${task}.py" \
+    --model allenai/OLMo-7B-hf --model allenai/OLMo-7B-Instruct-hf \
+    --batch-size 2 --dtype bfloat16 \
+    --output-root "representation/contextual_asymmetry/results/olmo/${task}"
+done
+```
+
+Table 12 reports 3,399 equal-token-count spelling examples per OLMo checkpoint. British spelling has higher loss in 92.26% of base examples and 89.82% of instruction-tuned examples. The mean gap increases despite the lower fraction: the frequency of a penalty and its size answer different questions.
 
 ## Contents
 
@@ -20,7 +34,7 @@ without downloading gated models.
   similarities for AmE/Ref_BrE counterfactuals and two controls.
 - `scripts/compute_prediction_cost.py`: computes paired Ref_BrE-minus-AmE
   negative-log-likelihood gaps.
-- `configs/`: model lists used for the 10-checkpoint runs.
+- `configs/`: the current panel and the two earlier ten-checkpoint lists.
 - `results/sentence_pairs/`: saved controlled sentence-pair input used by the
   experiments.
 - `results/semantic_equivalence/`: saved semantic-equivalence records,
@@ -94,7 +108,7 @@ python representation/contextual_asymmetry/scripts/compute_semantic_equivalence.
   --local-files-only
 ```
 
-Full saved run:
+Earlier ten-checkpoint configuration:
 
 ```bash
 python representation/contextual_asymmetry/scripts/compute_semantic_equivalence.py \
@@ -124,7 +138,7 @@ python representation/contextual_asymmetry/scripts/compute_prediction_cost.py \
   --local-files-only
 ```
 
-Full saved run:
+Earlier ten-checkpoint configuration:
 
 ```bash
 python representation/contextual_asymmetry/scripts/compute_prediction_cost.py \
@@ -162,12 +176,11 @@ representation/contextual_asymmetry/plots/paper/
 The figure/table creation code is not duplicated here; the plotted CSV summaries
 and full experiment records are included under `results/`.
 
-## Saved paper-scale results
+## Archived ten-checkpoint results
 
 - Semantic-equivalence run: 10/10 checkpoints complete; 108,000 similarity
   records; no skipped models.
 - Prediction-cost run: 10/10 checkpoints complete; 85,150 loss records; no
   skipped models.
 
-The results files and run metadata are anonymized and use repository-relative
-paths only.
+These counts describe the bundled files. The OLMo figures in the documentation come from the camera-ready paper.

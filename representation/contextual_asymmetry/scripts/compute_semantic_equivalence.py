@@ -223,7 +223,7 @@ def main() -> None:
     parser.add_argument(
         "--models",
         type=Path,
-        default=Path("representation/contextual_asymmetry/configs/semantic_equivalence_10model.yaml"),
+        default=Path("representation/contextual_asymmetry/configs/representation_12model.yaml"),
     )
     parser.add_argument("--model", action="append", default=None)
     parser.add_argument(

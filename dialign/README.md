@@ -1,6 +1,10 @@
 # DIALIGN
 
-This shared package implements the DIALIGN score used for document-level pretraining analysis and generated-text analysis. It scores unique 2--5-grams using their relative frequencies in the Google Books American and British English corpora.
+DIALIGN estimates how closely a passage follows American or British English usage. The same scoring method lets us compare regional patterns in pretraining documents and generated answers.
+
+## How the score works
+
+DIALIGN compares the relative frequencies of distinct two- to five-word phrases in the two varieties.
 
 For an n-gram \(g\), the signed log ratio and divergence are
 
@@ -11,17 +15,17 @@ d(g) = |f_AmE(g) - f_Ref-BrE(g)| / (f_AmE(g) + f_Ref-BrE(g)).
 
 The weight is `d(g)` multiplied by `1.5` when the n-gram contains a curated variant marker. Its contribution is `abs(r(g)) * weight`. Positive and negative contributions are accumulated separately and normalized to sum to one.
 
-The Google Books request is case-insensitive. When the API returns separate capitalization variants together with an aggregate `(All)` series, the aggregate series is used once; capitalization variants are not averaged again.
+For example, *on the weekend* and *at the weekend* express the same idea. Each phrase contributes to the passage score according to how strongly its use differs between the two varieties.
 
-## What does a phrase tell us?
-
-*On the weekend* and *at the weekend* use familiar words. Their relative frequencies across the two Google Books collections provide evidence about regional usage even without a distinctive spelling. DIALIGN aggregates these signals across a passage.
+## Validation
 
 ![DIALIGN evaluation on US and UK news passages](../assets/dialign-eval.webp)
 
 Figure 2. The evaluation uses 750 HuffPost descriptions and 750 BBC summaries from XL-Sum. DIALIGN achieved **93.18% accuracy** and **93.38 F1**. The source publications supply the reference labels. [Explore the examples](https://tafseer-nayeem.github.io/LLM-structural-bias/#method).
 
 ## Setup
+
+**Frequency source:** The implementation queries the American and British English corpora through the Google Books Ngram API. For case-insensitive requests, it uses the aggregate `(All)` series once when available, avoiding double counting capitalization variants.
 
 From the repository root:
 

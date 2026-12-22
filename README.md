@@ -44,11 +44,11 @@ OLMo’s public training records let us examine each stage within one model fami
 
 [Explore the OLMo case study](https://tafseer-nayeem.github.io/LLM-structural-bias/#olmo) · [Checkpoint configurations](representation/contextual_asymmetry/configs/)
 
-## Measuring more than spelling
+## How does regional usage carry over from training text to model responses?
 
-The [regional lexicon](resources/) contains 1,431 spelling pairs and 382 vocabulary pairs. A phrase such as *on the weekend* can also reveal a regional preference even when every word has the same spelling in both varieties.
+The [regional lexicon](resources/) lets us compare 1,813 alternatives, such as *apartment* and *flat*. Regional preferences also appear in how people combine words, as in *on the weekend* and *at the weekend*.
 
-[DIALIGN](dialign/) compares the frequencies of two- to five-word phrases in American and British Google Books collections. On 1,500 news passages, it achieved **93.18% accuracy** and **93.38 F1**. [See how the scorer works](https://tafseer-nayeem.github.io/LLM-structural-bias/#method).
+[DIALIGN](dialign/) weighs phrase frequencies across a passage to estimate how closely it follows American or British usage. Applying the same measure to training documents and generated answers lets us compare regional preferences at both stages. On 1,500 news passages, DIALIGN achieved **93.18% accuracy** and **93.38 F1**. [Explore the method](https://tafseer-nayeem.github.io/LLM-structural-bias/#method).
 
 ## What changes for users?
 

@@ -13,7 +13,7 @@
 
 A writer can ask for an answer in English without choosing a regional variety. The model still makes a choice. Across eleven models developed in six countries, American English was the most common default on both formal and conversational questions.
 
-We use British English as a reference to trace that preference from the language models encounter during training to the answers readers see.
+When schools and public agencies use models to draft documents, that choice can become an institutional language standard. We use British English as a reference to trace how unequal exposure to regional conventions in training data carries through tokenization, prediction and generation.
 
 <p align="center">
   <a href="assets/figure_1_pipeline.jpg"><img src="assets/figure_1_pipeline.jpg" alt="Figure 1: data exposure, representation, and generation across the LLM pipeline" width="780"></a>
@@ -29,6 +29,21 @@ We use British English as a reference to trace that preference from the language
 | Which words take more tokens? | Across ten tokenizers, British vocabulary choices require 12.66% to 18.72% more tokens on average. | [Tokenization](representation/tokenization/) |
 | Does the gap persist at equal token counts? | All twelve checkpoints assign higher average prediction cost to British spellings. The gap widens after post-training in each of six model families. | [Prediction costs](representation/) |
 | How much control do users have? | Asking Llama 3.3 for British English lowers the American share from 69% to 30% on conversational questions, but from 74.67% to 47.33% on formal questions. | [Generation results](https://tafseer-nayeem.github.io/LLM-structural-bias/#generation) |
+
+### How much does the source matter?
+
+Using British English as the reference, we measured the American share of regional expressions and classified whole passages separately. The gap varies even between sources that use edited prose.
+
+| Pretraining source (Table 1) | Spelling | Vocabulary | Passages |
+| --- | ---: | ---: | ---: |
+| Book Corpus | 86.81% | 75.00% | 79.90% |
+| Wikipedia | 72.94% | 61.43% | 72.18% |
+| C4 | 75.12% | 67.00% | 73.67% |
+| RefinedWeb | 77.34% | 68.35% | 74.04% |
+| RedPajama sample | 76.03% | 66.05% | 72.38% |
+| Dolma sample | 77.30% | 67.77% | 75.13% |
+
+**Tokenizer origins.** UK-developed StableLM-2 split every regional form at the same boundaries as GPT-4. All 100,256 shared base tokens had identical IDs. When comparing developers across six countries, we track vocabulary origins separately so that a reused tokenizer does not count as an independent design (Tables 10–11).
 
 ## Following OLMo from training data to answers
 

@@ -13,7 +13,7 @@
 
 A writer can ask for an answer in English without choosing a regional variety. The model still makes a choice. Across eleven models developed in six countries, American English was the most common default on both formal and conversational questions.
 
-When schools and public agencies use models to draft documents, that choice can become an institutional language standard. We use British English as a reference to trace how unequal exposure to regional conventions in training data carries through tokenization, prediction and generation.
+The reach of US media and technology influences which English conventions circulate online. As schools and public agencies adopt language models, those conventions can become institutional defaults. Using British English as a reference, we trace the American English advantage across **data exposure, representation and generation** to identify where developers can intervene.
 
 <p align="center">
   <a href="assets/figure_1_pipeline.jpg"><img src="assets/figure_1_pipeline.jpg" alt="Figure 1: data exposure, representation, and generation across the LLM pipeline" width="780"></a>
